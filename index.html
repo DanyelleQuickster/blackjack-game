@@ -36,7 +36,7 @@
                         <button>Hit</button>
                     </div>
                     <div class="dealers-turn">
-                        <button onclick="winOrLose()">Dealer's Turn</button>
+                        <button>Dealer's Turn</button>
                     </div>
                 </div>
             </div>
@@ -53,13 +53,25 @@
     <div class="footer">
         <p>© 2026 BlackJack. All rights reserved.</p>
     </div>
-    <dialog>
-        <p class="dialog-text">Text Here</p>
-        <button >Close</button>
+    <dialog class="dialogs" id="player-loss">
+        <p class="dialog-text">You lose! Dealer wins!</p>
+        <button commandfor="player-loss" command="close">Replay</button>
     </dialog>
     <dialog class="dialogs" id="stake-amount">
         <p>Stake amount must be greater than 0 and less than or equal to your balance!</p>
         <button commandfor="stake-amount" command="close">Close</button>
+    </dialog>
+    <dialog class="dialogs" id="blackjack-win">
+        <p class="dialog-text">You got BlackJack! You win!</p>
+        <button commandfor="blackjack-win" command="close">Replay</button>  
+    </dialog>
+    <dialog class="dialogs" id="player-win">
+        <p class="dialog-text">You win!</p>
+        <button commandfor="player-win" command="close">Replay</button>
+    </dialog>
+    <dialog class="dialogs" id="players-tie">
+        <p class="dialog-text">It's a tie!</p>
+        <button commandfor="players-tie" command="close">Replay</button>
     </dialog>
 </body>
 <script src="./app.js"></script>
