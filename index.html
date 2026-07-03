@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>BlackJack</title>
+</head>
+<body>
+    <div class="card">
+        <div class="title">
+            <h1>BlackJack</h1>
+        </div>
+        <div class="space">
+            <div class="card-area">
+                <div class="cards-given">
+                    <p>Cards:</p>
+                    <span class="num1">0</span>
+                    <span class="num2">0</span>
+                </div>
+                <div class="cards-added">
+                    <p>Added Card:</p>
+                    <!-- <span class="added-num">0</span> -->
+                </div>
+                <div class="sum">
+                    <p>Sum: 0</p>
+                </div>
+                <div class="begin">
+                    <button>Begin Game</button>
+                </div>
+                <div class="new-card">
+                    <button>New Card</button>
+                </div>
+                <div class="btns-hitshow">
+                    <div class="hit">
+                        <button>Hit</button>
+                    </div>
+                    <div class="dealers-turn">
+                        <button onclick="winOrLose()">Dealer's Turn</button>
+                    </div>
+                </div>
+            </div>
+            <div class="players">
+                <p class="player">Player: €0</p>
+                <p class="stake">Stake: €0</p>
+                <p class="dealer">Dealer: €0</p>
+            </div>
+        </div>
+    </div>
+    <div class="help">
+        <button><a href="./manual.html">Help</a></button>
+    </div>
+    <div class="footer">
+        <p>© 2026 BlackJack. All rights reserved.</p>
+    </div>
+    <dialog>
+        <p class="dialog-text">Text Here</p>
+        <button >Close</button>
+    </dialog>
+    <dialog class="dialogs" id="stake-amount">
+        <p>Stake amount must be greater than 0 and less than or equal to your balance!</p>
+        <button commandfor="stake-amount" command="close">Close</button>
+    </dialog>
+</body>
+<script src="./app.js"></script>
+</html>
