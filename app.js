@@ -12,8 +12,11 @@ const cardsAddedDiv = document.querySelector('.cards-added');
 const addedCard = document.querySelector('.added-num');
 const sum = document.querySelector('.sum');
 const space = document.querySelector('.space');
-const stakeDialog = document.querySelector('#stake-amount');
 const dialogStake = document.querySelector('#stake-amount');
+const dialogLoss = document.querySelector('#player-loss');
+const dialogBlackjackWin = document.querySelector('#blackjack-win');
+const dialogWin = document.querySelector('#player-win');
+const dialogTie = document.querySelector('#players-tie');
 let userName = prompt("Please enter your name: ");
 
 if (userName == "" || userName == " ") {
@@ -49,18 +52,18 @@ function startGameFunction() {
         break;
     }
 
-    playerMoneyStored = playerMoney;
     let stakeAmount = Number(prompt("How much do you want to stake?"));
     if (isNaN(stakeAmount) || stakeAmount <= 0 || stakeAmount > playerMoney) {
         dialogStake.showModal();
     }
     else {
-        playerName.textContent = `${userName}: €${playerMoney - stakeAmount}`;
+        playerMoneyStored = playerMoney - stakeAmount;
+        stakeAmtStored = stakeAmount;
+        playerName.textContent = `${userName}: €${playerMoneyStored}`;
         stake.textContent = `Stake: €${stakeAmount}`;
         startGame.style.display = 'none';
         newCardBtn.style.display = 'block';
     }
-    stakeAmtStored = stakeAmount;
 }
 
 function staking() {
@@ -76,12 +79,13 @@ function staking() {
         dialogStake.showModal();
     }
     else {
-        playerName.textContent = `${userName}: €${currentBalance - stakeAmount}`;
+        playerMoneyStored = currentBalance - stakeAmount;
+        stakeAmtStored = stakeAmount;
+        playerName.textContent = `${userName}: €${playerMoneyStored}`;
         stake.textContent = `Stake: €${stakeAmount}`;
         startGame.style.display = 'none';
         newCardBtn.style.display = 'block';
     }
-    stakeAmtStored = stakeAmount;
 }
 
 startGame.addEventListener('click', () => {
@@ -94,8 +98,8 @@ startGame.addEventListener('click', () => {
 });
 
 newCardBtn.addEventListener('click', () =>{
-    num1.textContent = `${Math.floor(Math.random() * 11) + 1}`;
-    num2.textContent = `${Math.floor(Math.random() * 11) + 1}`;
+    num1.textContent = `${Math.floor(Math.random() * (10 - 2 + 1) + 2)}`;
+    num2.textContent = `${Math.floor(Math.random() * (10 - 2 + 1) + 2)}`;
     sum.textContent = `Sum: ${parseInt(num1.textContent) + parseInt(num2.textContent)}`;
     newCardBtn.style.display = 'none';
     hitBtn.style.display = 'block';
@@ -103,28 +107,35 @@ newCardBtn.addEventListener('click', () =>{
     space.style.gap = '10rem'
 });
 
-
+// Function to determine the outcome of the game
 function winOrLose() {
-    let dealerAmount = Math.floor(Math.random() * 11) + 1;
-    if (sum.textContent === `Sum: ${dealerAmount}`) {
-        alert("It's a tie!");
-        playerName.textContent = `${userName}: €${stakeAmtStored + playerMoneyStored}`
-        resetGame();
+    const playerSum = parseInt(sum.textContent.split(': ')[1]);
+    const dealerAmount = Math.floor(Math.random() * (10 - 2 + 1) + 2);
+
+    if (playerSum === dealerAmount) {
+        dialogTie.showModal();
+        playerMoneyStored += stakeAmtStored;
+        playerName.textContent = `${userName}: €${playerMoneyStored}`;
     }
-    else if (sum.textContent > `Sum: ${dealerAmount}`) {
-        alert("You win!");
-        playerName.textContent = `${userName}: €${stakeAmtStored + playerMoneyStored}`
-        resetGame();
+    else if (playerSum > dealerAmount) {
+        dialogWin.showModal();
+        playerMoneyStored += stakeAmtStored * 2;
+        playerName.textContent = `${userName}: €${playerMoneyStored}`;
     }
-    else if (sum.textContent < `Sum: ${dealerAmount}`){
-        alert("You lose! dealer win");
+    else {
+        dialogLoss.showModal();
         dealerMoneyStored += stakeAmtStored;
         dealer.textContent = `Dealer: €${dealerMoneyStored}`;
-        resetGame();
     }
+
+    stakeAmtStored = 0;
+    resetGame();
 }
+
+
+// What happens when the player clicks the "Hit" button
 function hit(){
-    let addedNum = Math.floor(Math.random() * 11) + 1;
+    let addedNum = Math.floor(Math.random() * (10 - 2 + 1) + 2);
     cardsAddedDiv.innerHTML += `<span class="added-num">${addedNum}</span>`;
 
     let TotalAddNum = 0;
@@ -135,13 +146,16 @@ function hit(){
     let currentSum = parseInt(num1.textContent) + parseInt(num2.textContent);
     let newSum = currentSum + TotalAddNum;
     if (newSum > 21) {
-        alert("You lose! hitFault");
-        dealer.textContent = `Dealer: €${stakeAmtStored}`;
+        dialogLoss.showModal();
+        dealerMoneyStored += stakeAmtStored;
+        dealer.textContent = `Dealer: €${dealerMoneyStored}`;
         resetGame();
     }
     else if (newSum === 21) {
-        alert("You got BlackJack! You win!");
-        playerName.textContent = `${userName}: €${parseInt(playerName.textContent.split(': €')[1]) + parseInt(stake.textContent.split(': €')[1])}`;
+        dialogBlackjackWin.showModal();
+        playerMoneyStored += stakeAmtStored * 2;
+        playerName.textContent = `${userName}: €${playerMoneyStored}`;
+        stakeAmtStored = 0;
         resetGame();
     }
     else if (newSum < 21){
@@ -166,6 +180,7 @@ function resetGame() {
     cardsAddedDiv.innerHTML = `<p>Added Card:</p>`;
 
     stake.textContent = `Stake: €0`
+    stakeAmtStored = 0;
     newCardBtn.style.display = 'none';
     startGame.style.display = 'block';  
     hitBtn.style.display = 'none';
